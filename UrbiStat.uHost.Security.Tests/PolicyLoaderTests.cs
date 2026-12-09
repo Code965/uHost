@@ -158,6 +158,9 @@ namespace UrbiStat.uHost.Security.Tests
             var file = new FileInfo(lab.Paths.EnterprisePolicyFile);
             var user = System.Security.Principal.WindowsIdentity.GetCurrent().User!;
             var forged = new System.Security.AccessControl.FileSecurity();
+            // Explicit owner = the user's own SID: an elevated administrator (e.g. a CI runner) would otherwise create the
+            // file owned by BUILTIN\Administrators, and the scenario under test (a user-owned policy) would not happen.
+            forged.SetOwner(user);
             forged.SetAccessRuleProtection(true, false);
             forged.AddAccessRule(new System.Security.AccessControl.FileSystemAccessRule(new System.Security.Principal.SecurityIdentifier("S-1-5-18"), System.Security.AccessControl.FileSystemRights.FullControl, System.Security.AccessControl.AccessControlType.Allow));
             forged.AddAccessRule(new System.Security.AccessControl.FileSystemAccessRule(new System.Security.Principal.SecurityIdentifier("S-1-5-32-544"), System.Security.AccessControl.FileSystemRights.FullControl, System.Security.AccessControl.AccessControlType.Allow));
