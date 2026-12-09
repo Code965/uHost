@@ -9,9 +9,9 @@ name: uHost CI
 
 on:
   push:
-    branches: [ "master", "release/**", "security-hardening", "feature/**" ]
+    branches: [ "main", "master", "release/**", "security-hardening", "feature/**" ]
   pull_request:
-    branches: [ "master", "release/**" ]
+    branches: [ "main", "master", "release/**" ]
   workflow_dispatch:
 
 permissions:
@@ -113,6 +113,8 @@ jobs:
           retention-days: 30
 
   codeql:
+    # Code scanning upload needs a public repository (or GitHub Advanced Security on a private one).
+    if: ${{ !github.event.repository.private }}
     runs-on: windows-2025
     timeout-minutes: 60
     permissions:

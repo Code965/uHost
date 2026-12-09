@@ -6,6 +6,9 @@ Formato basato su *Keep a Changelog*; versioni secondo SemVer.
 
 Versione del prodotto invariata (1.0.0) finché non è definito il perimetro della release.
 
+### Added (CI/CD)
+- Workflow **uHost Release**: su tag `vX.Y.Z` (o avvio manuale con la versione) build, test e pubblicazione di una GitHub Release con MSI, ZIP, SBOM e `SHA256SUMS.txt`. `build.ps1 -Version` imposta la versione di assembly, MSI e SBOM. La CI gira anche sul branch `main`; CodeQL solo su repository pubblici.
+
 ### Added (siti sempre attivi)
 - **Start sites at sign-in** (menu File): uHost si avvia all'accesso a Windows nell'area di notifica (`--background`, voce HKCU Run del solo utente) e avvia i siti con *Start automatically* (`serverAutoStart`, impostabile per sito) tramite il normale percorso di avvio (controlli, audit `AutoStart.Sites`, Job Object). Con l'opzione attiva la chiusura della finestra la nasconde e i siti restano attivi; si esce da File → Exit o dall'icona. Istanza singola per sessione (un secondo avvio porta in primo piano quella attiva). Proposta di spostare i vecchi collegamenti `IIS Express - *.lnk` dell'Esecuzione automatica. Policy invariate; nessun servizio, nessuna elevazione.
 

@@ -1,0 +1,100 @@
+# uHost release: on a version tag (vX.Y.Z) or on demand, build and test exactly like CI, then publish a GitHub Release
+# with the ZIP, the MSI, the SBOM and SHA256SUMS.txt, downloadable from https://github.com/<owner>/<repo>/releases.
+#
+# Security: the only write permission is "contents: write", needed to create the release, granted to this job only.
+# No other secrets are used; packages are NOT code-signed (Authenticode signing stays the manual step described in
+# docs/deployment/DEPLOYMENT_GUIDE.md). The SHA-256 hashes let a downloader verify the files.
+name: uHost Release
+
+on:
+  push:
+    tags: [ "v*.*.*" ]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release (X.Y.Z). A tag vX.Y.Z is created on the selected branch."
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uhost-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      CI: "true"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: false
+
+      - name: Resolve version
+        id: version
+        shell: pwsh
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+          REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          # Input values arrive through environment variables (never interpolated into the script) and are validated.
+          $version = if ($env:REF_TYPE -eq 'tag') { $env:REF_NAME -replace '^v', '' } else { $env:INPUT_VERSION }
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Invalid version '$version': expected X.Y.Z (tag vX.Y.Z)" }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "tag=v$version" >> $env:GITHUB_OUTPUT
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build, test and package (ZIP + MSI + SBOM + SHA-256)
+        shell: pwsh
+        run: ./build/build.ps1 -Msi -Version ${{ steps.version.outputs.version }}
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+          TARGET: ${{ github.sha }}
+        run: |
+          $assets = @(
+            Get-ChildItem artifacts -File -Filter '*.zip'
+            Get-ChildItem artifacts/msi -File -Filter '*.msi'
+            Get-ChildItem artifacts/sbom -File -Filter '*.json'
+            Get-Item artifacts/SHA256SUMS.txt, artifacts/BUILD_INFO.txt
+          ) | ForEach-Object FullName
+          if ($assets.Count -lt 5) { throw "Missing release assets: $($assets -join ', ')" }
+
+          $notes = @"
+          uHost $env:VERSION - Host Manager per IIS Express.
+
+          - **uHost-$env:VERSION-x64.msi**: installazione per macchina (richiede amministratore e .NET Desktop Runtime 10).
+          - **uHost-$env:VERSION-win-x64-unsigned.zip**: versione portabile, si estrae e si avvia uHost.exe.
+          - **SHA256SUMS.txt**: verificare con ``Get-FileHash <file> -Algorithm SHA256``.
+
+          I pacchetti non sono firmati con Authenticode: Windows SmartScreen puo' mostrare un avviso.
+          Novita': vedi CHANGELOG.md.
+          "@
+
+          gh release view $env:TAG --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) { throw "Release $env:TAG already exists: delete it or release a new version" }
+          gh release create $env:TAG @assets --repo $env:GITHUB_REPOSITORY --title "uHost $env:VERSION" --notes $notes --target $env:TARGET
+          if ($LASTEXITCODE -ne 0) { throw "gh release create failed (exit code $LASTEXITCODE)" }
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-test-results-${{ github.sha }}
+          path: artifacts/test-results/*.trx
+          retention-days: 30

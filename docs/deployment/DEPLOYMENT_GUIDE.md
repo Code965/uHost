@@ -19,6 +19,18 @@
 
 **Senza certificato aziendale** la build resta *development, unsigned* (nome ZIP `-unsigned`, `BUILD_INFO.txt` "Signed: NO"). Non creare certificati di produzione fittizi; un certificato self-signed è ammesso solo in laboratorio e non va distribuito.
 
+## Release automatica su GitHub
+
+Il workflow `.github/workflows/uhost-release.yml` costruisce, testa (stessi test e gate della CI) e pubblica una
+**GitHub Release** con MSI, ZIP portabile, SBOM, `SHA256SUMS.txt` e `BUILD_INFO.txt`, scaricabili da
+`https://github.com/<owner>/<repo>/releases`.
+
+- Da terminale: aggiornare `CHANGELOG.md`, poi `git tag v1.0.1` e `git push <remote> v1.0.1`.
+- Da GitHub: *Actions → uHost Release → Run workflow*, inserire la versione (`1.0.1`): il tag viene creato dal workflow.
+- La versione del tag (`X.Y.Z`) viene passata a `build.ps1 -Version` (assembly, MSI, SBOM, nomi file); non serve modificare `Directory.Build.props`.
+- Una versione già rilasciata non viene sovrascritta (il workflow fallisce): rilasciare un numero nuovo.
+- Permessi: solo `contents: write` sul job di release, nessun altro secret. I pacchetti **non sono firmati** (Authenticode): la firma resta il passo manuale sopra.
+
 ## Firma — requisiti
 
 - Algoritmo file digest **SHA-256**, timestamp **RFC 3161 SHA-256**.

@@ -17,12 +17,16 @@ param(
     [string] $Runtime = 'win-x64',
     [switch] $IntegrationTests,
     [switch] $Msi,
-    [switch] $SkipTests
+    [switch] $SkipTests,
+    # Product version (MAJOR.MINOR.PATCH); default from Directory.Build.props. Used by the release workflow (tag vX.Y.Z).
+    [ValidatePattern('^\d+\.\d+\.\d+$')]
+    [string] $Version = '1.0.0'
 )
 
 $ErrorActionPreference = 'Stop'
 $root = Resolve-Path (Join-Path $PSScriptRoot '..')
-$version = '1.0.0'
+$version = $Version
+$versionProperties = @("-p:Version=$version", "-p:InformationalVersion=$version")
 $artifacts = Join-Path $root 'artifacts'
 $publish = Join-Path $artifacts "publish\uHost-$version-$Runtime"
 $results = Join-Path $artifacts 'test-results'
@@ -39,7 +43,7 @@ try {
     New-Item -ItemType Directory -Force -Path $publish, $results | Out-Null
 
     Invoke-Step 'Restore (locked)' { dotnet restore JexusManager.slnx --locked-mode }
-    Invoke-Step 'Build' { dotnet build JexusManager.slnx -c $Configuration --no-restore -nologo }
+    Invoke-Step 'Build' { dotnet build JexusManager.slnx -c $Configuration --no-restore -nologo @versionProperties }
 
     if (-not $SkipTests) {
         Invoke-Step 'Security unit tests' { dotnet test UrbiStat.uHost.Security.Tests -c $Configuration --no-build --logger "trx;LogFileName=security.trx" --results-directory $results }
@@ -58,8 +62,8 @@ try {
     # Framework-dependent publish (ADR-0006): the .NET Desktop Runtime 10 is serviced centrally by Microsoft Update/IT.
     # No -r: a portable, framework-dependent publish keeps every project on the locked (RID-independent) graph;
     # the apphost (uHost.exe) is x64 because the build agent is x64.
-    Invoke-Step 'Publish uHost' { dotnet publish JexusManager/JexusManager.csproj -c $Configuration --self-contained false -o $publish -p:RestoreLockedMode=true }
-    Invoke-Step 'Publish privileged helper' { dotnet publish CertificateInstaller/CertificateInstaller.csproj -c $Configuration --self-contained false -o $publish -p:RestoreLockedMode=true }
+    Invoke-Step 'Publish uHost' { dotnet publish JexusManager/JexusManager.csproj -c $Configuration --self-contained false -o $publish -p:RestoreLockedMode=true @versionProperties }
+    Invoke-Step 'Publish privileged helper' { dotnet publish CertificateInstaller/CertificateInstaller.csproj -c $Configuration --self-contained false -o $publish -p:RestoreLockedMode=true @versionProperties }
 
     Copy-Item LICENSE.md, THIRD_PARTY_NOTICES.md -Destination $publish
     Copy-Item JexusManager/ThirdPartyNotices.txt -Destination $publish
