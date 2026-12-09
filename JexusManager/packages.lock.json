@@ -1,0 +1,353 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0-windows10.0.17763": {
+      "ActionListWinForms": {
+        "type": "Direct",
+        "requested": "[2.0.0, )",
+        "resolved": "2.0.0",
+        "contentHash": "hxD53krYmUvZapC9S+KNTW3BiM1bhNw9GSzsbSa0Z9enM8pdtKVaM4HDoGf/NPzm8WdYEbZGGvChbph8F+p4Vw=="
+      },
+      "Enums.NET": {
+        "type": "Direct",
+        "requested": "[5.0.0, )",
+        "resolved": "5.0.0",
+        "contentHash": "NfGq1iLJZ15XZPgBhjk4Ns1XZ+beaGk6cog6B4LxcROdGoSMdgCJqYXF70P6VTd3dz/vFRY4h1u1lAMqW/DC2w=="
+      },
+      "Microsoft.Extensions.Logging": {
+        "type": "Direct",
+        "requested": "[10.0.0, )",
+        "resolved": "10.0.0",
+        "contentHash": "BStFkd5CcnEtarlcgYDBcFzGYCuuNMzPs02wN3WBsOFoYIEmYoUdAiU+au6opzoqfTYJsMTW00AeqDdnXH2CvA==",
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection": "10.0.0",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.0",
+          "Microsoft.Extensions.Options": "10.0.0"
+        }
+      },
+      "Mono.Options": {
+        "type": "Direct",
+        "requested": "[6.12.0.148, )",
+        "resolved": "6.12.0.148",
+        "contentHash": "kf6bdXnP4IzqIp4bJ1YKPI3/PAcOV6qm4mznChJ3c92zHQUXTWJSp0+h+Cfcii0O6m/EgW7KA+tbCiB2al0DDA=="
+      },
+      "NuGet.Versioning": {
+        "type": "Direct",
+        "requested": "[6.14.0, )",
+        "resolved": "6.14.0",
+        "contentHash": "4v4blkhCv8mpKtfx+z0G/X0daVCzdIaHSC51GkUspugi5JIMn2Bo8xm5PdZYF0U68gOBfz/+aPWMnpRd85Jbow=="
+      },
+      "MakarovDev.ExpandCollapsePanel": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "contentHash": "d5S55nPqnRrG7pc3mzfA6x0AhycsW5n+X2TczQ7kMR4gkGx9prvvK+fUtwp9U/kdCh1DFldBw93OaI0bG6qFWw=="
+      },
+      "Microsoft.Extensions.DependencyInjection": {
+        "type": "Transitive",
+        "resolved": "10.0.0",
+        "contentHash": "f0RBabswJq+gRu5a+hWIobrLWiUYPKMhCD9WO3sYBAdSy3FFH14LMvLVFZc2kPSCimBLxSuitUhsd6tb0TAY6A==",
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.0"
+        }
+      },
+      "Microsoft.Extensions.DependencyInjection.Abstractions": {
+        "type": "Transitive",
+        "resolved": "10.0.0",
+        "contentHash": "L3AdmZ1WOK4XXT5YFPEwyt0ep6l8lGIPs7F5OOBZc77Zqeo01Of7XXICy47628sdVl0v/owxYJTe86DTgFwKCA=="
+      },
+      "Microsoft.Extensions.Logging.Abstractions": {
+        "type": "Transitive",
+        "resolved": "10.0.0",
+        "contentHash": "FU/IfjDfwaMuKr414SSQNTIti/69bHEMb+QKrskRb26oVqpx3lNFXMjs/RC9ZUuhBhcwDM2BwOgoMw+PZ+beqQ==",
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.0"
+        }
+      },
+      "Microsoft.Extensions.Options": {
+        "type": "Transitive",
+        "resolved": "10.0.0",
+        "contentHash": "8oCAgXOow5XDrY9HaXX1QmH3ORsyZO/ANVHBlhLyCeWTH5Sg4UuqZeOTWJi6484M+LqSx0RqQXDJtdYy2BNiLQ==",
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.0",
+          "Microsoft.Extensions.Primitives": "10.0.0"
+        }
+      },
+      "Microsoft.Extensions.Primitives": {
+        "type": "Transitive",
+        "resolved": "10.0.0",
+        "contentHash": "inRnbpCS0nwO/RuoZIAqxQUuyjaknOOnCEZB55KSMMjRhl0RQDttSmLSGsUJN3RQ3ocf5NDLFd2mOQViHqMK5w=="
+      },
+      "System.Management": {
+        "type": "Transitive",
+        "resolved": "10.0.0",
+        "contentHash": "LE3rDZoPzulou78Tsq+3ALhUs4vatQ03v2QWbYVIenVPneUH/+LTUmHyyl098OxIFLQI6sNkZs8YHbUnT/sm3A=="
+      },
+      "System.Reactive": {
+        "type": "Transitive",
+        "resolved": "6.0.1",
+        "contentHash": "rHaWtKDwCi9qJ3ObKo8LHPMuuwv33YbmQi7TcUK1C264V3MFnOr5Im7QgCTdLniztP3GJyeiSg5x8NqYJFqRmg=="
+      },
+      "System.ServiceProcess.ServiceController": {
+        "type": "Transitive",
+        "resolved": "10.0.0",
+        "contentHash": "PaFmFQXX/qL1vl0CfdJUMPMYT8TOEHlcdEiOZtd4LV2rcaS/WDQM4bpECcbRM4BrD+DWkWd/jtb6iPOqAX9TWA=="
+      },
+      "checkboxcombobox": {
+        "type": "Project"
+      },
+      "JexusManager.AppCmd": {
+        "type": "Project",
+        "dependencies": {
+          "Microsoft.Web.Administration": "[1.0.0, )"
+        }
+      },
+      "jexusmanager.breadcrumb": {
+        "type": "Project"
+      },
+      "jexusmanager.features.access": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )"
+        }
+      },
+      "jexusmanager.features.asp": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )"
+        }
+      },
+      "jexusmanager.features.authentication": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.authorization": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.caching": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.cgi": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.compression": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.defaultdocument": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.directorybrowse": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.fastcgi": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.handlers": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Features.FastCgi": "[1.0.0, )",
+          "JexusManager.Features.Modules": "[1.0.0, )",
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.httpapi": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.httperrors": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.httpredirect": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.ipsecurity": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.isapicgirestriction": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.isapifilters": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.logging": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.mimemap": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.modules": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.requestfiltering": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.responseheaders": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.rewrite": {
+        "type": "Project",
+        "dependencies": {
+          "CheckBoxComboBox": "[1.0.0, )",
+          "JexusManager.Shared": "[1.0.0, )",
+          "MakarovDev.ExpandCollapsePanel": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.features.tracefailedrequests": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Shared": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )",
+          "System.Reactive": "[6.0.1, )"
+        }
+      },
+      "jexusmanager.notifications": {
+        "type": "Project"
+      },
+      "jexusmanager.shared": {
+        "type": "Project",
+        "dependencies": {
+          "JexusManager.Notifications": "[1.0.0, )",
+          "Microsoft.Web.Administration": "[1.0.0, )",
+          "Microsoft.Web.Management": "[1.0.0, )"
+        }
+      },
+      "microsoft.web.administration": {
+        "type": "Project",
+        "dependencies": {
+          "Microsoft.Web.Configuration.AppHostFileProvider": "[1.0.0, )",
+          "UrbiStat.uHost.Security": "[1.0.0, )"
+        }
+      },
+      "microsoft.web.configuration.apphostfileprovider": {
+        "type": "Project",
+        "dependencies": {
+          "Microsoft.Extensions.Logging.Abstractions": "[10.0.0, )"
+        }
+      },
+      "microsoft.web.management": {
+        "type": "Project",
+        "dependencies": {
+          "Microsoft.Web.Administration": "[1.0.0, )",
+          "Microsoft.Web.Configuration.AppHostFileProvider": "[1.0.0, )",
+          "System.ServiceProcess.ServiceController": "[10.0.0, )"
+        }
+      },
+      "urbistat.uhost.security": {
+        "type": "Project",
+        "dependencies": {
+          "System.Management": "[10.0.0, )"
+        }
+      }
+    },
+    "net10.0-windows10.0.17763/win-x64": {
+      "System.Management": {
+        "type": "Transitive",
+        "resolved": "10.0.0",
+        "contentHash": "LE3rDZoPzulou78Tsq+3ALhUs4vatQ03v2QWbYVIenVPneUH/+LTUmHyyl098OxIFLQI6sNkZs8YHbUnT/sm3A=="
+      },
+      "System.ServiceProcess.ServiceController": {
+        "type": "Transitive",
+        "resolved": "10.0.0",
+        "contentHash": "PaFmFQXX/qL1vl0CfdJUMPMYT8TOEHlcdEiOZtd4LV2rcaS/WDQM4bpECcbRM4BrD+DWkWd/jtb6iPOqAX9TWA=="
+      }
+    }
+  }
+}

@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>uHost green — uGeo site home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F6F8F7}
+*{box-sizing:border-box}
+a{color:#15803D}a:hover{color:#166534}
+button{font:inherit;color:inherit}
+ul{list-style:none;margin:0;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ib:hover{background:#EAF0EC;color:#111814}
+.menu:hover{background:rgba(255,255,255,0.10);color:#FFFFFF}
+.win:hover{background:rgba(255,255,255,0.10);color:#FFFFFF}
+.win-close:hover{background:#E5484D;color:#FFFFFF}
+.tile{transition:border-color .15s,background .15s}
+.tile:hover{border-color:#15803D;background:#F1F8F3}
+.act:hover{background:#F1F8F3;color:#0B3B2C}
+.act:hover .act-ic{color:#15803D}
+.tree-btn:hover{background:#F1F4F2}
+.seg{transition:background .15s,color .15s}
+.seg[aria-pressed="true"]{background:#15803D;color:#FFFFFF}
+.ctl:hover:not(:disabled){border-color:#15803D}
+.ctl:disabled{opacity:.38;cursor:not-allowed}
+.btn-primary:hover{background:#166534;color:#FFFFFF}
+.btn-sec:hover{border-color:#15803D;color:#111814}
+.field:focus-within{border-color:#15803D}
+.field input{outline:none}
+input::placeholder{color:#7A847F}
+.tile:focus-visible,.ib:focus-visible,.act:focus-visible,.ctl:focus-visible,.seg:focus-visible,.tree-btn:focus-visible,.menu:focus-visible,.win:focus-visible,.btn-primary:focus-visible,.btn-sec:focus-visible{outline:2px solid #15803D;outline-offset:2px}
+.menu:focus-visible,.win:focus-visible{outline-color:#4ADE80}
+@media (max-width:760px){.hide-sm{display:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F6F8F7; color: #111814; font-family: Inter, system-ui, sans-serif; font-size: 14px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 48px; padding: 0 0 0 16px; background: #0B3B2C; border-bottom: 1px solid #0B3B2C">
+<div style="display: flex; align-items: center; gap: 10px">
+<svg width="26" height="26" viewBox="0 0 48 48" role="img" aria-label="uHost logo"><rect width="48" height="48" rx="12" fill="#16A34A"></rect><path d="M24 39s11-9.6 11-18.5a11 11 0 0 0-22 0C13 29.4 24 39 24 39z" fill="#FFFFFF"></path><rect x="18.5" y="15.2" width="11" height="3.8" rx="1.9" fill="#16A34A"></rect><rect x="18.5" y="21" width="11" height="3.8" rx="1.9" fill="#16A34A"></rect></svg>
+<span style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.02em; color: #FFFFFF"><span style="color: #4ADE80">u</span>Host</span>
+<span class="hide-sm" style="font-size: 12px; color: #A7C4B8; padding-left: 10px; border-left: 1px solid rgba(255,255,255,0.18)">Host Manager</span>
+</div>
+<nav aria-label="Main menu" style="display: flex; gap: 2px; margin-left: 12px">
+<button type="button" class="menu" style="height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: #CFE3DA; font-size: 13px; cursor: pointer">File</button>
+<button type="button" class="menu" style="height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: #CFE3DA; font-size: 13px; cursor: pointer">View</button>
+<button type="button" class="menu" style="height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: #CFE3DA; font-size: 13px; cursor: pointer">Help</button>
+</nav>
+<div style="flex: 1 1 24px"></div>
+<label class="field" style="flex: 0 1 380px; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 8px; color: #A7C4B8">
+<span class="sr-only">Search sites, features and commands</span>
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z M21 21l-4.3-4.3"></path></svg>
+<input type="search" placeholder="Search sites, features, commands…" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #FFFFFF; font: inherit; font-size: 13px">
+<kbd style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #CFE3DA; padding: 2px 6px; border: 1px solid rgba(255,255,255,0.18); border-radius: 5px; background: rgba(255,255,255,0.10)">Ctrl K</kbd>
+</label>
+<div style="flex: 1 1 24px"></div>
+<div style="display: flex">
+<button type="button" class="win" aria-label="Minimize" style="width: 46px; height: 48px; border: 0; background: transparent; color: #CFE3DA; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+<button type="button" class="win" aria-label="Maximize" style="width: 46px; height: 48px; border: 0; background: transparent; color: #CFE3DA; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14H5z"></path></svg></button>
+<button type="button" class="win win-close" aria-label="Close" style="width: 46px; height: 48px; border: 0; background: transparent; color: #CFE3DA; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"></path></svg></button>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 52px; padding: 6px 16px; background: #F6F8F7; border-bottom: 1px solid #E3E8E5">
+<div style="display: flex; gap: 4px">
+<button type="button" class="ib" aria-label="Back" style="width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: #56615B; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5 M12 19l-7-7 7-7"></path></svg></button>
+<button type="button" class="ib" aria-label="Forward" style="width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: #A3ADA8; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14 M12 5l7 7-7 7"></path></svg></button>
+</div>
+<nav aria-label="Breadcrumb" style="flex: 1 1 320px; min-width: 0">
+<ol style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; font-size: 13px; color: #56615B">
+<li><a href="#" style="color: #56615B; text-decoration: none">IIS Express</a></li>
+<li aria-hidden="true" style="color: #A3ADA8; display: flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></li>
+<li><a href="#" style="color: #56615B; text-decoration: none">Global (CONTOSO\developer)</a></li>
+<li aria-hidden="true" style="color: #A3ADA8; display: flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></li>
+<li><a href="#" style="color: #56615B; text-decoration: none">Sites</a></li>
+<li aria-hidden="true" style="color: #A3ADA8; display: flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></li>
+<li aria-current="page" style="color: #15803D; font-weight: 600">uGeo</li>
+</ol>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 10px; border: 1px solid #E3E8E5; border-radius: 999px; font-size: 12px; color: #56615B">
+<span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #16A34A"></span>
+<span>Connected · localhost</span>
+</div>
+<button type="button" class="ib" aria-label="Refresh" style="width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: #56615B; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4 M21 3v6h-6"></path></svg></button>
+</div>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<aside aria-label="Connections" style="flex: 1 1 272px; display: flex; flex-direction: column; gap: 14px; padding: 18px 12px; background: #FFFFFF; border-right: 1px solid #E3E8E5">
+<div style="display: flex; align-items: center; gap: 4px; padding: 0 4px">
+<h2 style="margin: 0; flex: 1; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #56615B">Connections</h2>
+<button type="button" class="ib" aria-label="Add connection" style="width: 32px; height: 32px; border: 0; border-radius: 7px; background: transparent; color: #56615B; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14 M5 12h14"></path></svg></button>
+<button type="button" class="ib" aria-label="Save connections" style="width: 32px; height: 32px; border: 0; border-radius: 7px; background: transparent; color: #56615B; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M7 3v5h8 M7 21v-7h10v7"></path></svg></button>
+<button type="button" class="ib" aria-label="Disconnect" style="width: 32px; height: 32px; border: 0; border-radius: 7px; background: transparent; color: #56615B; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7 M15 7h2a5 5 0 0 1 4 8 M8 12h3 M3 3l18 18"></path></svg></button>
+</div>
+<label class="field" style="display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; background: #FFFFFF; border: 1px solid #D6DDD9; border-radius: 8px; color: #66706B">
+<span class="sr-only">Filter connections</span>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"></path></svg>
+<input type="search" placeholder="Filter connections" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #111814; font: inherit; font-size: 13px">
+</label>
+
+<ul aria-label="Connection tree" style="display: flex; flex-direction: column; gap: 2px">
+<li><button type="button" class="tree-btn" style="width: 100%; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 26px; border: 0; border-radius: 8px; background: transparent; color: #2E3A34; font-size: 13px; cursor: pointer; text-align: left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#66706B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Start Page</span></button></li>
+<li><button type="button" class="tree-btn" aria-expanded="true" style="width: 100%; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: #2E3A34; font-size: 13px; cursor: pointer; text-align: left"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#66706B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#66706B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v6H3z M3 14h18v6H3z M7 7h.01 M7 17h.01"></path></svg><span>IIS Express</span></button></li>
+<li><button type="button" class="tree-btn" aria-expanded="true" title="Global (CONTOSO\developer)" style="width: 100%; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 24px; border: 0; border-radius: 8px; background: transparent; color: #2E3A34; font-size: 13px; cursor: pointer; text-align: left"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#66706B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 9l6 6 6-6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#66706B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z M14 3v6h6 M8 13h8 M8 17h5"></path></svg><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Global (CONTOSO\developer)</span></button></li>
+<li><button type="button" class="tree-btn" style="width: 100%; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 58px; border: 0; border-radius: 8px; background: transparent; color: #2E3A34; font-size: 13px; cursor: pointer; text-align: left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#66706B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l10 5-10 5L2 7z M2 17l10 5 10-5 M2 12l10 5 10-5"></path></svg><span>Application Pools</span></button></li>
+<li><button type="button" class="tree-btn" aria-expanded="true" style="width: 100%; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 40px; border: 0; border-radius: 8px; background: transparent; color: #2E3A34; font-size: 13px; cursor: pointer; text-align: left"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#66706B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#66706B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span style="flex: 1">Sites</span><span style="font-size: 11px; color: #66706B">2</span></button></li>
+<li><button type="button" class="tree-btn" aria-current="true" style="width: 100%; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 74px; border: 0; border-radius: 8px; background: #E3F2E8; color: #166534; font-size: 13px; font-weight: 600; cursor: pointer; text-align: left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9 M12 3c-2.5 2.5-3.5 5.5-3.5 9s1 6.5 3.5 9"></path></svg><span style="flex: 1">uGeo</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 400; color: #3F7A57">:8080</span></button></li>
+<li><button type="button" class="tree-btn" style="width: 100%; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 74px; border: 0; border-radius: 8px; background: transparent; color: #2E3A34; font-size: 13px; cursor: pointer; text-align: left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#66706B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9 M12 3c-2.5 2.5-3.5 5.5-3.5 9s1 6.5 3.5 9"></path></svg><span>Eval</span></button></li>
+</ul>
+
+<div style="flex: 1"></div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 14px; background: #FFFFFF; border: 1px solid #E3E8E5; border-radius: 12px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #16A34A"></span>IIS Express · localhost</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #56615B">applicationhost.config</div>
+</div>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px; padding: 28px">
+
+<section aria-label="Site summary" style="display: flex; flex-direction: column; gap: 22px; padding: 24px; background: #FFFFFF; border: 1px solid #E3E8E5; border-radius: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
+<div aria-hidden="true" style="flex: none; width: 56px; height: 56px; border-radius: 14px; background: #E7F4EC; color: #15803D; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9 M12 3c-2.5 2.5-3.5 5.5-3.5 9s1 6.5 3.5 9"></path></svg></div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #66706B">Site</div>
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 32px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">uGeo</h1>
+<sc-if value="{{ running }}" hint-placeholder-val="{{ true }}">
+<span style="display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px; border-radius: 999px; background: #DCFCE7; color: #166534; font-size: 12px; font-weight: 600"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #16A34A"></span>Running</span>
+</sc-if>
+<sc-if value="{{ stopped }}" hint-placeholder-val="{{ false }}">
+<span style="display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px; border-radius: 999px; background: #EEF1EF; color: #3F4A44; font-size: 12px; font-weight: 600"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #66706B"></span>Stopped</span>
+</sc-if>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="http://localhost:8080" class="btn-primary" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; background: #15803D; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6 M10 14L21 3 M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>Browse :8080</a>
+<button type="button" class="btn-sec" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 10px; background: transparent; border: 1px solid #C9D2CD; color: #2E3A34; font-size: 14px; font-weight: 500; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4 M21 3v6h-6"></path></svg>Restart</button>
+<button type="button" class="btn-sec" aria-label="More site actions" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: transparent; border: 1px solid #C9D2CD; color: #2E3A34; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+</div>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: #E3E8E5; border: 1px solid #E3E8E5; border-radius: 12px; overflow: hidden">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: #FAFBFA">
+<dt style="font-size: 12px; color: #66706B">Binding</dt>
+<dd style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #111814; overflow-wrap: anywhere">http · *:8080</dd>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: #FAFBFA">
+<dt style="font-size: 12px; color: #66706B">Application pool</dt>
+<dd style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #111814; overflow-wrap: anywhere">Clr4IntegratedAppPool</dd>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: #FAFBFA">
+<dt style="font-size: 12px; color: #66706B">Physical path</dt>
+<dd style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #111814; overflow-wrap: anywhere">C:\inetpub\wwwroot\uGeo</dd>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: #FAFBFA">
+<dt style="font-size: 12px; color: #66706B">Config scope</dt>
+<dd style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #111814; overflow-wrap: anywhere">Global</dd>
+</div>
+</dl>
+</section>
+
+<section aria-labelledby="features-title" style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<h2 id="features-title" style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -0.01em">Features</h2>
+<span style="font-size: 12px; color: #56615B; padding: 2px 8px; border: 1px solid #D6DDD9; border-radius: 999px">{{ total }}</span>
+<div style="flex: 1 1 20px"></div>
+<label class="field" style="flex: 0 1 280px; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; background: #FFFFFF; border: 1px solid #D6DDD9; border-radius: 10px; color: #66706B">
+<span class="sr-only">Filter features</span>
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z M21 21l-4.3-4.3"></path></svg>
+<input type="search" placeholder="Filter features" value="{{ query }}" onChange="{{ onQuery }}" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #111814; font: inherit; font-size: 13px">
+</label>
+<div role="group" aria-label="Group by" style="display: flex; gap: 2px; padding: 3px; background: #FFFFFF; border: 1px solid #D6DDD9; border-radius: 10px">
+<button type="button" class="seg" aria-pressed="{{ catPressed }}" onClick="{{ setCat }}" style="height: 30px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: #3F4A44; font-size: 13px; font-weight: 600; cursor: pointer">By category</button>
+<button type="button" class="seg" aria-pressed="{{ azPressed }}" onClick="{{ setAz }}" style="height: 30px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: #3F4A44; font-size: 13px; font-weight: 600; cursor: pointer">A–Z</button>
+</div>
+</div>
+
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="5">
+<section style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<h3 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #56615B">{{ g.title }}</h3>
+<span style="font-size: 11px; color: #66706B">{{ g.count }}</span>
+<div aria-hidden="true" style="flex: 1; height: 1px; background: #E3E8E5"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px">
+<sc-for list="{{ g.items }}" as="f" hint-placeholder-count="6">
+<button type="button" class="tile" style="display: flex; align-items: flex-start; gap: 12px; text-align: left; padding: 14px; min-height: 76px; background: #FFFFFF; border: 1px solid #E3E8E5; border-radius: 12px; cursor: pointer">
+<span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 9px; background: #E7F4EC; color: #15803D; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ f.d }}"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="font-size: 14px; font-weight: 600; color: #111814; line-height: 1.3">{{ f.name }}</span>
+<span style="font-size: 12px; color: #56615B; line-height: 1.4">{{ f.desc }}</span>
+</span>
+</button>
+</sc-for>
+</div>
+</section>
+</sc-for>
+
+<sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 24px; border: 1px dashed #C9D2CD; border-radius: 14px; text-align: center">
+<div style="font-size: 15px; font-weight: 600">No features match “{{ query }}”</div>
+<button type="button" class="btn-sec" onClick="{{ clearQuery }}" style="height: 36px; padding: 0 14px; border-radius: 9px; background: transparent; border: 1px solid #C9D2CD; color: #2E3A34; font-size: 13px; cursor: pointer">Clear filter</button>
+</div>
+</sc-if>
+</section>
+</main>
+
+<aside aria-label="Actions" style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 22px; padding: 22px 14px; background: #FFFFFF; border-left: 1px solid #E3E8E5">
+<h2 style="margin: 0; padding: 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #56615B">Actions</h2>
+
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 14px; background: #FFFFFF; border: 1px solid #E3E8E5; border-radius: 12px">
+<h3 style="margin: 0; font-size: 13px; font-weight: 600; color: #111814">Manage website</h3>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<button type="button" class="ctl" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 56px; border: 1px solid #D6DDD9; border-radius: 9px; background: #F4F6F5; color: #2E3A34; font-size: 12px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4 M21 3v6h-6"></path></svg>Restart</button>
+<button type="button" class="ctl" disabled="{{ startDisabled }}" onClick="{{ start }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 56px; border: 1px solid #D6DDD9; border-radius: 9px; background: #F4F6F5; color: #2E3A34; font-size: 12px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="#16A34A" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>Start</button>
+<button type="button" class="ctl" disabled="{{ stopDisabled }}" onClick="{{ stop }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 56px; border: 1px solid #D6DDD9; border-radius: 9px; background: #F4F6F5; color: #2E3A34; font-size: 12px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="#E5484D" aria-hidden="true"><path d="M6 6h12v12H6z"></path></svg>Stop</button>
+</div>
+<a href="http://localhost:8080" class="act" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border-radius: 8px; color: #2E3A34; font-size: 13px; text-decoration: none"><svg class="act-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #66706B"><path d="M15 3h6v6 M10 14L21 3 M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg><span style="flex: 1">Browse localhost</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #66706B">*:8080</span></a>
+<button type="button" class="act" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: #2E3A34; font-size: 13px; cursor: pointer; text-align: left"><svg class="act-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="color: #66706B"><path d="M4 21v-7 M4 10V3 M12 21v-9 M12 8V3 M20 21v-5 M20 12V3 M1 14h6 M9 8h6 M17 16h6"></path></svg>Advanced Settings…</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h3 style="margin: 0 0 6px; padding: 0 8px; font-size: 13px; font-weight: 600; color: #111814">Edit site</h3>
+<button type="button" class="act" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: #2E3A34; font-size: 13px; cursor: pointer; text-align: left"><svg class="act-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #66706B"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Explore</button>
+<button type="button" class="act" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: #2E3A34; font-size: 13px; cursor: pointer; text-align: left"><svg class="act-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #66706B"><path d="M7 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M10.5 10H21 M17 10v4 M21 10v3"></path></svg>Edit Permissions…</button>
+<button type="button" class="act" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: #2E3A34; font-size: 13px; cursor: pointer; text-align: left"><svg class="act-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #66706B"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7 M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path></svg>Bindings…</button>
+<button type="button" class="act" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: #2E3A34; font-size: 13px; cursor: pointer; text-align: left"><svg class="act-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="color: #66706B"><path d="M4 21v-7 M4 10V3 M12 21v-9 M12 8V3 M20 21v-5 M20 12V3 M1 14h6 M9 8h6 M17 16h6"></path></svg>Basic Settings…</button>
+<button type="button" class="act" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: #2E3A34; font-size: 13px; cursor: pointer; text-align: left"><svg class="act-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" style="color: #66706B"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"></path></svg>View Applications</button>
+<button type="button" class="act" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: #2E3A34; font-size: 13px; cursor: pointer; text-align: left"><svg class="act-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #66706B"><path d="M3 3v15a2 2 0 0 0 2 2h4 M3 8h6 M13 5h8v5h-8z M13 15h8v5h-8z"></path></svg>View Virtual Directories</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h3 style="margin: 0 0 6px; padding: 0 8px; font-size: 13px; font-weight: 600; color: #111814">Configure</h3>
+<button type="button" class="act" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: #2E3A34; font-size: 13px; cursor: pointer; text-align: left"><svg class="act-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #66706B"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>Failed Request Tracing…</button>
+<button type="button" class="act" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: #2E3A34; font-size: 13px; cursor: pointer; text-align: left"><svg class="act-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #66706B"><path d="M3 16a9 9 0 0 1 18 0 M12 16l4-5"></path></svg>Limits…</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h3 style="margin: 0 0 6px; padding: 0 8px; font-size: 13px; font-weight: 600; color: #111814">Troubleshooting</h3>
+<button type="button" class="act" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: #2E3A34; font-size: 13px; cursor: pointer; text-align: left"><svg class="act-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #66706B"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7 M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path></svg>Binding Diagnostics</button>
+<button type="button" class="act" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: #2E3A34; font-size: 13px; cursor: pointer; text-align: left"><svg class="act-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #66706B"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z M21 21l-4.3-4.3"></path></svg>ASP.NET Core Diagnostics</button>
+<button type="button" class="act" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: #2E3A34; font-size: 13px; cursor: pointer; text-align: left"><svg class="act-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #66706B"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z M14 3v6h6 M9 15l2 2 4-4"></path></svg>Project Diagnostics</button>
+</div>
+
+<div style="flex: 1"></div>
+<a href="#" class="act" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border-radius: 8px; color: #2E3A34; font-size: 13px; text-decoration: none"><svg class="act-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #66706B"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3 M12 17h.01"></path></svg>Help</a>
+</aside>
+</div>
+
+<footer style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; min-height: 30px; padding: 4px 16px; background: #FFFFFF; border-top: 1px solid #E3E8E5; font-size: 12px; color: #56615B">
+<span style="display: flex; align-items: center; gap: 7px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #15803D"></span>Ready</span>
+<div style="flex: 1"></div>
+<span>{{ total }} features</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px">Global · applicationhost.config</span>
+<span>uGeo · {{ statusLabel }}</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1480}}'>
+var P = {
+  asp: 'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z M14 3v6h6 M10 13l-2 2 2 2 M14 13l2 2-2 2',
+  users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75',
+  shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M9 12l2 2 4-4',
+  term: 'M4 17l6-6-6-6 M12 19h8',
+  box: 'M21 8v13H3V8 M1 3h22v5H1z M10 12h4',
+  doc: 'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z M14 3v6h6 M8 13h8 M8 17h5',
+  folder: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v3 M3 7v10a2 2 0 0 0 2 2h6 M17 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M22 22l-2.5-2.5',
+  alert: 'M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z M12 9v4 M12 17h.01',
+  pulse: 'M22 12h-4l-3 9L9 3l-3 9H2',
+  branch: 'M6 3v12 M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M18 9a9 9 0 0 1-9 9',
+  redirect: 'M15 14l5-5-5-5 M4 20v-7a4 4 0 0 1 4-4h12',
+  headers: 'M4 6h16 M4 12h16 M4 18h10',
+  globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M3 12h18 M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9 M12 3c-2.5 2.5-3.5 5.5-3.5 9s1 6.5 3.5 9',
+  ban: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M5.6 5.6l12.8 12.8',
+  funnel: 'M22 3H2l8 9.5V19l4 2v-8.5z',
+  log: 'M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z M8 9h8 M8 13h6',
+  shapes: 'M8.5 3l4.5 8H4z M17.5 21a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M3 14h7v7H3z',
+  modules: 'M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 17h8 M17 13v8',
+  zap: 'M13 2L3 14h9l-1 8 10-12h-9z',
+  sliders: 'M4 21v-7 M4 10V3 M12 21v-9 M12 8V3 M20 21v-5 M20 12V3 M1 14h6 M9 8h6 M17 16h6',
+  lock: 'M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4',
+  rewrite: 'M17 1l4 4-4 4 M3 11V9a4 4 0 0 1 4-4h14 M7 23l-4-4 4-4 M21 13v2a4 4 0 0 1-4 4H3'
+};
+var CATS = ['HTTP Features', 'Security', 'Performance', 'Health & Diagnostics', 'Application Development'];
+var FEATURES = [
+  { name: 'Default Document', desc: 'Files served at the site root', cat: 'HTTP Features', d: P.doc },
+  { name: 'Directory Browsing', desc: 'List folder contents', cat: 'HTTP Features', d: P.folder },
+  { name: 'Error Pages', desc: 'Custom responses for HTTP errors', cat: 'HTTP Features', d: P.alert },
+  { name: 'HTTP Redirect', desc: 'Send requests to another URL', cat: 'HTTP Features', d: P.redirect },
+  { name: 'HTTP Response Headers', desc: 'Custom headers on every response', cat: 'HTTP Features', d: P.headers },
+  { name: 'MIME Types', desc: 'File extensions and content types', cat: 'HTTP Features', d: P.shapes },
+  { name: 'Authentication', desc: 'Anonymous, Windows and Basic auth', cat: 'Security', d: P.users },
+  { name: 'Authorization Rules', desc: 'Allow or deny users and roles', cat: 'Security', d: P.shield },
+  { name: 'IP Address and Domain Restrictions', desc: 'Allow or block by IP or domain', cat: 'Security', d: P.globe },
+  { name: 'ISAPI and CGI Restrictions', desc: 'Enable ISAPI and CGI extensions', cat: 'Security', d: P.ban },
+  { name: 'Request Filtering', desc: 'Block by verb, extension or size', cat: 'Security', d: P.sliders },
+  { name: 'SSL Settings', desc: 'Require SSL and client certificates', cat: 'Security', d: P.lock },
+  { name: 'Compression', desc: 'Compress static and dynamic content', cat: 'Performance', d: P.box },
+  { name: 'Output Caching', desc: 'Cache rules for responses', cat: 'Performance', d: P.zap },
+  { name: 'Failed Request Tracing', desc: 'Trace rules for failed requests', cat: 'Health & Diagnostics', d: P.pulse },
+  { name: 'Logging', desc: 'Log format and location', cat: 'Health & Diagnostics', d: P.log },
+  { name: 'ASP', desc: 'Classic ASP behavior and debugging', cat: 'Application Development', d: P.asp },
+  { name: 'CGI', desc: 'CGI process settings', cat: 'Application Development', d: P.term },
+  { name: 'Handler Mappings', desc: 'Map paths to request handlers', cat: 'Application Development', d: P.branch },
+  { name: 'ISAPI Filters', desc: 'Filters on the request pipeline', cat: 'Application Development', d: P.funnel },
+  { name: 'Modules', desc: 'Native and managed modules', cat: 'Application Development', d: P.modules },
+  { name: 'URL Rewrite', desc: 'Inbound and outbound rewrite rules', cat: 'Application Development', d: P.rewrite }
+];
+class Component extends DCLogic {
+  renderVals() {
+    var s = this.state || {};
+    var self = this;
+    var query = s.query || '';
+    var q = query.trim().toLowerCase();
+    var mode = s.mode || 'cat';
+    var running = s.running !== false;
+    var list = FEATURES.filter(function (f) {
+      return !q || (f.name + ' ' + f.desc + ' ' + f.cat).toLowerCase().indexOf(q) !== -1;
+    });
+    var groups;
+    if (mode === 'cat') {
+      groups = CATS.map(function (c) {
+        var items = list.filter(function (f) { return f.cat === c; });
+        return { title: c, items: items, count: items.length };
+      }).filter(function (g) { return g.count > 0; });
+    } else {
+      var items = list.slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+      groups = items.length ? [{ title: 'All features, A–Z', items: items, count: items.length }] : [];
+    }
+    return {
+      query: query,
+      onQuery: function (e) { self.setState({ query: e.target.value }); },
+      clearQuery: function () { self.setState({ query: '' }); },
+      groups: groups,
+      isEmpty: list.length === 0,
+      total: list.length,
+      catPressed: mode === 'cat',
+      azPressed: mode === 'az',
+      setCat: function () { self.setState({ mode: 'cat' }); },
+      setAz: function () { self.setState({ mode: 'az' }); },
+      running: running,
+      stopped: !running,
+      startDisabled: running,
+      stopDisabled: !running,
+      start: function () { self.setState({ running: true }); },
+      stop: function () { self.setState({ running: false }); },
+      statusLabel: running ? 'Running' : 'Stopped'
+    };
+  }
+}
+</script>
+</body>
+</html>

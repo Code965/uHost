@@ -1,0 +1,135 @@
+# uHost CI: build, tests (no new failures vs. documented baseline), vulnerability scan, CodeQL, SBOM, packaging.
+# Least privilege: read-only token by default; no secrets are used anywhere in this workflow; signing is a manual
+# release step (build/Sign-Release.ps1) performed by the release manager outside CI.
+#
+# Supply chain: before enabling this workflow on GitHub, pin every action below to a full commit SHA
+# (Dependabot "github-actions" updates keep the pins current). Tags are shown here because the SHAs could not be
+# verified offline while preparing this file.
+name: uHost CI
+
+on:
+  push:
+    branches: [ "master", "release/**", "security-hardening", "feature/**" ]
+  pull_request:
+    branches: [ "master", "release/**" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test-package:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    env:
+      CI: "true"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: false  # the only submodule (LanguageServer.Framework, third party) is not part of JexusManager.slnx
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore (locked mode, single mapped source)
+        run: dotnet restore JexusManager.slnx --locked-mode
+
+      - name: Build
+        run: dotnet build JexusManager.slnx -c Release --no-restore -nologo
+
+      - name: Security unit tests
+        run: dotnet test UrbiStat.uHost.Security.Tests -c Release --no-build --logger "trx;LogFileName=security.trx" --results-directory test-results
+
+      - name: Upstream tests
+        shell: pwsh
+        run: |
+          dotnet test Tests -c Release --no-build --logger "trx;LogFileName=upstream-tests.trx" --results-directory test-results
+          dotnet test Tests.JexusManager -c Release --no-build --logger "trx;LogFileName=upstream-jexusmanager.trx" --results-directory test-results
+          ./build/Assert-NoNewTestFailures.ps1 -TrxFiles test-results/upstream-tests.trx, test-results/upstream-jexusmanager.trx
+
+      - name: IIS Express end-to-end tests (skipped automatically when IIS Express is not installed)
+        run: dotnet test UrbiStat.uHost.IntegrationTests -c Release --no-build --logger "trx;LogFileName=integration.trx" --results-directory test-results
+
+      - name: Known vulnerabilities (direct and transitive)
+        shell: pwsh
+        run: |
+          # Machine-readable output (locale independent). Fail secure: a failed scan, reported problems or
+          # unparseable output count as failures, as does any vulnerable package.
+          $json = dotnet list JexusManager.slnx package --vulnerable --include-transitive --format json --output-version 1
+          if ($LASTEXITCODE -ne 0) { throw "dotnet list package failed (exit code $LASTEXITCODE)" }
+          $report = ($json | Out-String) | ConvertFrom-Json
+          if ($null -eq $report -or $null -eq $report.projects) { throw 'Unexpected output from dotnet list package --format json' }
+          if ($report.problems) {
+            $report.problems | ForEach-Object { Write-Host "::error::$($_.project): $($_.text)" }
+            throw 'The vulnerability scan reported problems'
+          }
+          $found = @()
+          foreach ($project in $report.projects) {
+            foreach ($framework in @($project.frameworks)) {
+              foreach ($package in @($framework.topLevelPackages) + @($framework.transitivePackages)) {
+                if ($null -eq $package) { continue }
+                foreach ($vulnerability in @($package.vulnerabilities)) {
+                  if ($null -eq $vulnerability) { continue }
+                  $found += "$([IO.Path]::GetFileName($project.path)) [$($framework.framework)] $($package.id) $($package.resolvedVersion): $($vulnerability.severity) $($vulnerability.advisoryurl)"
+                }
+              }
+            }
+          }
+          if ($found.Count -gt 0) {
+            $found | ForEach-Object { Write-Host "::error::$_" }
+            throw "Vulnerable packages found: $($found.Count)"
+          }
+          Write-Host "No vulnerable packages in $(@($report.projects).Count) projects."
+
+      - name: Package (unsigned) + SBOM + SHA-256
+        shell: pwsh
+        run: ./build/build.ps1 -Msi -SkipTests
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uhost-unsigned-${{ github.sha }}
+          path: |
+            artifacts/*.zip
+            artifacts/msi/*.msi
+            artifacts/sbom/*.json
+            artifacts/SHA256SUMS.txt
+            artifacts/BUILD_INFO.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-${{ github.sha }}
+          path: test-results/*.trx
+          retention-days: 30
+
+  codeql:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: csharp
+          build-mode: manual
+          queries: security-extended
+      - run: dotnet build JexusManager.slnx -c Release -nologo
+      - uses: github/codeql-action/analyze@v3

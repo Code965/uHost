@@ -1,0 +1,12 @@
+# Pre-existing failures of the upstream test suites at baseline c169dbe (net9, standard user, no IIS).
+# Recorded on 2026-12-08; identical after the uHost changes. See docs/testing/TESTING_GUIDE.md.
+Tests.AppCmd.AppCmdTestFixture.BareObjectFails
+Tests.AppCmd.AppCmdTestFixture.ListQuestionMarkFails
+Tests.AppCmd.AppCmdTestFixture.MissingObjectFails
+Tests.AppCmd.AppCmdTestFixture.ObjectHelpShown
+Tests.AppCmd.AppCmdTestFixture.QuestionMarkShowsUsage
+Tests.AppCmd.AppCmdTestFixture.VerbHelpShown
+Tests.Authentication.FormsAuthenticationFeatureServerTestFixture.TestBasic
+Tests.Exceptions.ServerTestCases.DecryptPassword
+Tests.Exceptions.ServerTestCases.Machine
+Tests.Exceptions.ServerTestCases.SchemaNonEmpty

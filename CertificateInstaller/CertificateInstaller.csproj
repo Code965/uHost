@@ -1,0 +1,39 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CertificateInstaller</RootNamespace>
+    <AssemblyName>CertificateInstaller</AssemblyName>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>..\JexusManager\JexusManager.snk</AssemblyOriginatorKeyFile>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <!-- uHost: RID graph recorded in packages.lock.json so that "dotnet publish -r win-x64" works in locked mode. -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- uHost: the helper runs elevated. No code may be loaded through environment variables the (non-elevated)
+         user controls: DOTNET_STARTUP_HOOKS is ignored (runtimeconfig System.StartupHookProvider.IsSupported=false).
+         The apphost (CertificateInstaller.exe, signed) is the entry point, never "dotnet CertificateInstaller.dll". -->
+    <StartupHookSupport>false</StartupHookSupport>
+    <UseAppHost>true</UseAppHost>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Microsoft.Web.Administration\NativeMethods.cs" Link="NativeMethods.cs" />
+    <Compile Include="..\Microsoft.Web.Administration\SOCKADDR_IN.cs" Link="SOCKADDR_IN.cs" />
+    <Compile Include="..\Microsoft.Web.Administration\SOCKADDR_STORAGE.cs" Link="SOCKADDR_STORAGE.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.183">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Mono.Options" Version="6.12.0.148" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\UrbiStat.uHost.Security\UrbiStat.uHost.Security.csproj" />
+  </ItemGroup>
+
+</Project>

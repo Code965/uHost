@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>false</UseWPF>
+    <ProjectGuid>{17E994B0-5A31-4F79-9796-83A45E87853D}</ProjectGuid>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Microsoft.Web.Management</RootNamespace>
+    <AssemblyName>Microsoft.Web.Management</AssemblyName>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DefineConstants>$(DefineConstants)TRACE;DESIGN</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- uHost redesign assets (docs/design/uhost-redesign): SVG icons drawn by UrbiStat.uHost.Ui.SvgIcon. -->
+    <EmbeddedResource Include="UrbiStat\Ui\Assets\features\*.svg" LogicalName="UrbiStat.uHost.Ui.Assets.features.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="UrbiStat\Ui\Assets\actions\*.svg" LogicalName="UrbiStat.uHost.Ui.Assets.actions.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="UrbiStat\Ui\Assets\brand\*.svg" LogicalName="UrbiStat.uHost.Ui.Assets.brand.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="UrbiStat\Ui\Assets\brand\uhost.ico" LogicalName="UrbiStat.uHost.Ui.Assets.brand.uhost.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Microsoft.Web.Administration\Microsoft.Web.Administration.csproj" />
+    <ProjectReference Include="..\Microsoft.Web.Configuration.AppHostFileProvider\Microsoft.Web.Configuration.AppHostFileProvider.csproj" />
+  </ItemGroup>
+
+</Project>

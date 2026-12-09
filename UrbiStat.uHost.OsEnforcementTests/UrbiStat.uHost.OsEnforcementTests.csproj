@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Operating System Enforcement Tests: prove that Windows itself (not uHost code) denies access to canary files and
+    loopback connections when a process runs with a Restricted Token, Low integrity or in an AppContainer, even if the
+    process uses System.IO or the native Win32 API directly. Laboratory data under %TEMP% only.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\UrbiStat.uHost.IsolationLab\UrbiStat.uHost.IsolationLab.csproj" />
+    <ProjectReference Include="..\UrbiStat.uHost.IsolationLab.Probe\UrbiStat.uHost.IsolationLab.Probe.csproj" />
+    <ProjectReference Include="..\Microsoft.Web.Administration\Microsoft.Web.Administration.csproj" />
+  </ItemGroup>
+
+</Project>

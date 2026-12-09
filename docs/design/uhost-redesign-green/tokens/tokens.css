@@ -1,0 +1,54 @@
+/* uHost design tokens, white/green version. Same values as tokens.json. */
+:root {
+  --uh-accent: #15803D;
+  --uh-accent-hover: #166534;
+  --uh-accent-text: #166534;
+  --uh-accent-soft: #E7F4EC;
+  --uh-accent-bright: #4ADE80;
+  --uh-on-accent: #FFFFFF;
+
+  --uh-titlebar: #0B3B2C;
+  --uh-titlebar-text: #FFFFFF;
+  --uh-titlebar-muted: #CFE3DA;
+  --uh-titlebar-subtle: #A7C4B8;
+  --uh-titlebar-field: rgba(255, 255, 255, 0.08);
+  --uh-titlebar-field-border: rgba(255, 255, 255, 0.18);
+  --uh-titlebar-hover: rgba(255, 255, 255, 0.10);
+
+  --uh-bg-app: #F6F8F7;
+  --uh-bg-panel: #FFFFFF;
+  --uh-bg-card: #FFFFFF;
+  --uh-bg-surface: #FFFFFF;
+  --uh-bg-surface-raised: #FAFBFA;
+  --uh-bg-control: #F4F6F5;
+  --uh-bg-hover: #EAF0EC;
+  --uh-bg-row-hover: #F1F4F2;
+  --uh-bg-tile-hover: #F1F8F3;
+
+  --uh-border: #E3E8E5;
+  --uh-border-control: #D6DDD9;
+  --uh-border-strong: #C9D2CD;
+
+  --uh-text: #111814;
+  --uh-text-secondary: #2E3A34;
+  --uh-text-segment: #3F4A44;
+  --uh-text-muted: #56615B;
+  --uh-text-subtle: #66706B;
+  --uh-text-disabled: #A3ADA8;
+  --uh-placeholder: #7A847F;
+
+  --uh-success: #16A34A;
+  --uh-success-pill-bg: #DCFCE7;
+  --uh-neutral-pill-bg: #EEF1EF;
+  --uh-danger: #E5484D;
+
+  --uh-font-ui: Inter, "Segoe UI", system-ui, sans-serif;
+  --uh-font-display: "Space Grotesk", "Segoe UI Semibold", sans-serif;
+  --uh-font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+
+  --uh-radius-sm: 6px;
+  --uh-radius-md: 8px;
+  --uh-radius-lg: 10px;
+  --uh-radius-xl: 12px;
+  --uh-radius-card: 16px;
+}

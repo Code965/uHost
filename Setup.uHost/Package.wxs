@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- uHost - Host Manager. Based on Jexus Manager (MIT, Copyright (c) Lex Li). -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <Package Name="uHost - Host Manager"
+           Manufacturer="uHost"
+           Version="$(var.ProductVersion)"
+           UpgradeCode="{0889F045-49B0-4EB7-B609-4B706C6A9E88}"
+           Scope="perMachine"
+           Compressed="yes"
+           InstallerVersion="500">
+
+    <SummaryInformation Description="uHost $(var.ProductVersion) - Secure Web Server Management" Manufacturer="uHost" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of uHost is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Add/Remove Programs: no external links (offline product); ARPNOMODIFY is set by WixUI_Minimal. -->
+    <Property Id="ARPCOMMENTS" Value="Secure IIS Express management for developers. Based on the open-source Jexus Manager project." />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="uHost" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ProgramMenuDir" Name="uHost" />
+    </StandardDirectory>
+
+    <!-- %ProgramData%\UrbiStat\uHost: enterprise policy folder (policy.json is deployed by IT, not by this package).
+         The folder name is kept for compatibility with existing policies and data. -->
+    <StandardDirectory Id="CommonAppDataFolder">
+      <Directory Id="PolicyCompanyFolder" Name="UrbiStat">
+        <Directory Id="PolicyFolder" Name="uHost" />
+      </Directory>
+    </StandardDirectory>
+
+    <!-- Program Files location: binaries are not writable by standard users (tamper resistance). -->
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(var.PublishDir)**">
+        <Exclude Files="$(var.PublishDir)uHost.exe" />
+      </Files>
+    </ComponentGroup>
+
+    <!-- Main executable with the Start menu shortcut; the file is the per-machine KeyPath. -->
+    <Component Id="MainExecutable" Directory="INSTALLFOLDER">
+      <File Id="uHostExe" Source="$(var.PublishDir)uHost.exe" KeyPath="yes">
+        <Shortcut Id="uHostShortcut"
+                  Directory="ProgramMenuDir"
+                  Name="uHost"
+                  Description="uHost - Host Manager"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Advertise="yes" />
+      </File>
+      <RemoveFolder Id="RemoveProgramMenuDir" Directory="ProgramMenuDir" On="uninstall" />
+    </Component>
+
+    <!--
+      Pre-create the policy folders owned by Administrators with a protected DACL (no inheritance from ProgramData,
+      where standard users may create folders and become their owner): Administrators and SYSTEM full control,
+      Users read & execute (0x1200a9). A standard user can then neither squat the folder nor plant policy.json.
+      MsiLockPermissionsEx (PermissionEx, Windows Installer 5.0) replaces the whole security descriptor.
+      Permanent: the folders stay after uninstall, so the protection does not disappear with the product.
+    -->
+    <Component Id="PolicyFolderAcl" Directory="PolicyFolder" Guid="{6B0E4C1F-2D7A-4E3B-9C58-1F4A7D2E9B63}" Permanent="yes">
+      <CreateFolder Directory="PolicyCompanyFolder">
+        <PermissionEx Sddl="O:BAG:SYD:PAI(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)" />
+      </CreateFolder>
+      <CreateFolder>
+        <PermissionEx Sddl="O:BAG:SYD:PAI(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)(A;OICI;0x1200a9;;;BU)" />
+      </CreateFolder>
+    </Component>
+
+    <Feature Id="Main" Title="uHost" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="MainExecutable" />
+      <ComponentRef Id="PolicyFolderAcl" />
+    </Feature>
+
+    <!--
+      User data (%LOCALAPPDATA%\UrbiStat\uHost: settings, audit logs, encrypted backups) and the enterprise policy
+      (%ProgramData%\UrbiStat\uHost\policy.json, deployed by IT) are NOT installed or removed by this package;
+      only the protected policy folder is created (component PolicyFolderAcl).
+    -->
+    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+    <ui:WixUI Id="WixUI_Minimal" />
+  </Package>
+</Wix>

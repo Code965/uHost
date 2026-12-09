@@ -1,0 +1,30 @@
+{
+  "Security": {
+    "DefaultAccess": "Deny",
+    "AllowNetworkPaths": false,
+    "AllowExternalConnections": false,
+    "AllowExternalLinks": false,
+    "AllowElevation": false,
+    "AllowUserPathRules": true,
+    "AllowNonLocalBindings": false,
+    "AllowReparsePoints": false,
+    "EnableAuditLog": true,
+    "EnableAutomaticBackup": true,
+    "EncryptBackups": true,
+    "BackupRetentionCount": 50,
+    "BackupRetentionDays": 90,
+    "AuditRetentionDays": 180,
+    "AuditMaxFileSizeBytes": 5242880,
+    "MaxConfigurationFileBytes": 16777216,
+    "MaxUserPermission": "ReadWrite",
+    "PassThroughEnvironmentVariables": [],
+    "AllowedPaths": [
+      { "Path": "C:\\Development\\IISExpress", "Permission": "ReadWrite", "Kind": "Directory", "Recursive": false, "Reason": "Shared IIS Express configurations" },
+      { "Path": "C:\\Development\\uGeo", "Permission": "Read", "Kind": "Directory", "Recursive": true, "Project": "uGeo", "Reason": "uGeo web.config files (read only)" },
+      { "Path": "C:\\Development\\uGeo\\web.config", "Permission": "Read,Write", "Kind": "File", "Project": "uGeo", "Reason": "Root web.config edited from uHost" }
+    ],
+    "DeniedPaths": [
+      { "Path": "C:\\Development\\uGeo\\App_Data\\Secrets", "Reason": "Never needed by uHost" }
+    ]
+  }
+}

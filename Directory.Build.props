@@ -1,0 +1,20 @@
+<Project>
+  <!--
+    uHost build-wide settings.
+    - Fixed product version (the upstream GitVersion.MsBuild tool is no longer used).
+    - Deterministic builds and NuGet lock files for repeatable, verifiable output.
+    The LanguageServer.Framework submodule is not part of the uHost build (phpmanager was removed in 1.1).
+  -->
+  <PropertyGroup>
+    <Company>uHost</Company>
+    <Version>1.0.0</Version>
+    <InformationalVersion>1.0.0</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Deterministic>true</Deterministic>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode Condition="'$(CI)' == 'true'">true</RestoreLockedMode>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+  </PropertyGroup>
+</Project>

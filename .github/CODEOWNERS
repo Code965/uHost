@@ -1,0 +1,13 @@
+# uHost code owners: TO BE DEFINED. Uncomment and replace OWNER with real GitHub users or teams.
+# Changes to security-sensitive areas require review by the security owners.
+# *                                   OWNER
+# /UrbiStat.uHost.Security/           OWNER
+# /UrbiStat.uHost.Security.Tests/     OWNER
+# /Microsoft.Web.Administration/PrivilegedHelper.cs   OWNER
+# /CertificateInstaller/              OWNER
+# /Setup.uHost/                       OWNER
+# /build/                             OWNER
+# /.github/                           OWNER
+# /NuGet.config                       OWNER
+# /Directory.Build.props              OWNER
+# /docs/security/                     OWNER

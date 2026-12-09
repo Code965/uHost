@@ -1,0 +1,143 @@
+{
+  "categories": [
+    "HTTP Features",
+    "Security",
+    "Performance",
+    "Health & Diagnostics",
+    "Application Development"
+  ],
+  "features": [
+    {
+      "name": "Default Document",
+      "description": "Files served at the site root",
+      "category": "HTTP Features",
+      "icon": "icons/features/default-document.svg"
+    },
+    {
+      "name": "Directory Browsing",
+      "description": "List folder contents",
+      "category": "HTTP Features",
+      "icon": "icons/features/directory-browsing.svg"
+    },
+    {
+      "name": "Error Pages",
+      "description": "Custom responses for HTTP errors",
+      "category": "HTTP Features",
+      "icon": "icons/features/error-pages.svg"
+    },
+    {
+      "name": "HTTP Redirect",
+      "description": "Send requests to another URL",
+      "category": "HTTP Features",
+      "icon": "icons/features/http-redirect.svg"
+    },
+    {
+      "name": "HTTP Response Headers",
+      "description": "Custom headers on every response",
+      "category": "HTTP Features",
+      "icon": "icons/features/http-response-headers.svg"
+    },
+    {
+      "name": "MIME Types",
+      "description": "File extensions and content types",
+      "category": "HTTP Features",
+      "icon": "icons/features/mime-types.svg"
+    },
+    {
+      "name": "Authentication",
+      "description": "Anonymous, Windows and Basic auth",
+      "category": "Security",
+      "icon": "icons/features/authentication.svg"
+    },
+    {
+      "name": "Authorization Rules",
+      "description": "Allow or deny users and roles",
+      "category": "Security",
+      "icon": "icons/features/authorization-rules.svg"
+    },
+    {
+      "name": "IP Address and Domain Restrictions",
+      "description": "Allow or block by IP or domain",
+      "category": "Security",
+      "icon": "icons/features/ip-address-and-domain-restrictions.svg"
+    },
+    {
+      "name": "ISAPI and CGI Restrictions",
+      "description": "Enable ISAPI and CGI extensions",
+      "category": "Security",
+      "icon": "icons/features/isapi-and-cgi-restrictions.svg"
+    },
+    {
+      "name": "Request Filtering",
+      "description": "Block by verb, extension or size",
+      "category": "Security",
+      "icon": "icons/features/request-filtering.svg"
+    },
+    {
+      "name": "SSL Settings",
+      "description": "Require SSL and client certificates",
+      "category": "Security",
+      "icon": "icons/features/ssl-settings.svg"
+    },
+    {
+      "name": "Compression",
+      "description": "Compress static and dynamic content",
+      "category": "Performance",
+      "icon": "icons/features/compression.svg"
+    },
+    {
+      "name": "Output Caching",
+      "description": "Cache rules for responses",
+      "category": "Performance",
+      "icon": "icons/features/output-caching.svg"
+    },
+    {
+      "name": "Failed Request Tracing",
+      "description": "Trace rules for failed requests",
+      "category": "Health & Diagnostics",
+      "icon": "icons/features/failed-request-tracing.svg"
+    },
+    {
+      "name": "Logging",
+      "description": "Log format and location",
+      "category": "Health & Diagnostics",
+      "icon": "icons/features/logging.svg"
+    },
+    {
+      "name": "ASP",
+      "description": "Classic ASP behavior and debugging",
+      "category": "Application Development",
+      "icon": "icons/features/asp.svg"
+    },
+    {
+      "name": "CGI",
+      "description": "CGI process settings",
+      "category": "Application Development",
+      "icon": "icons/features/cgi.svg"
+    },
+    {
+      "name": "Handler Mappings",
+      "description": "Map paths to request handlers",
+      "category": "Application Development",
+      "icon": "icons/features/handler-mappings.svg"
+    },
+    {
+      "name": "ISAPI Filters",
+      "description": "Filters on the request pipeline",
+      "category": "Application Development",
+      "icon": "icons/features/isapi-filters.svg"
+    },
+    {
+      "name": "Modules",
+      "description": "Native and managed modules",
+      "category": "Application Development",
+      "icon": "icons/features/modules.svg"
+    },
+    {
+      "name": "URL Rewrite",
+      "description": "Inbound and outbound rewrite rules",
+      "category": "Application Development",
+      "icon": "icons/features/url-rewrite.svg"
+    }
+  ]
+}

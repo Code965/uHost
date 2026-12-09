@@ -1,0 +1,214 @@
+﻿{
+    "bomFormat":  "CycloneDX",
+    "specVersion":  "1.5",
+    "serialNumber":  "urn:uuid:68bb16af-79c7-4083-8590-82f8c315bf38",
+    "version":  1,
+    "metadata":  {
+                     "timestamp":  "2026-12-09T04:04:59Z",
+                     "tools":  [
+                                   {
+                                       "vendor":  "UrbiStat",
+                                       "version":  "1.0.0",
+                                       "name":  "build/New-Sbom.ps1"
+                                   }
+                               ],
+                     "component":  {
+                                       "type":  "application",
+                                       "bom-ref":  "uhost@1.0.0",
+                                       "name":  "uHost",
+                                       "version":  "1.0.0",
+                                       "supplier":  {
+                                                        "name":  "UrbiStat"
+                                                    },
+                                       "licenses":  [
+                                                        {
+                                                            "license":  {
+                                                                            "id":  "MIT"
+                                                                        }
+                                                        }
+                                                    ],
+                                       "properties":  [
+                                                          {
+                                                              "value":  "https://github.com/jexuswebserver/JexusManager",
+                                                              "name":  "uhost:upstream"
+                                                          },
+                                                          {
+                                                              "value":  "395f5b0b48f45c038f4e4a6ff81f930ed52eaf01",
+                                                              "name":  "uhost:commit"
+                                                          }
+                                                      ]
+                                   }
+                 },
+    "components":  [
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/ActionListWinForms@2.0.0",
+                           "name":  "ActionListWinForms",
+                           "version":  "2.0.0",
+                           "purl":  "pkg:nuget/ActionListWinForms@2.0.0",
+                           "scope":  "required"
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/Enums.NET@5.0.0",
+                           "name":  "Enums.NET",
+                           "version":  "5.0.0",
+                           "purl":  "pkg:nuget/Enums.NET@5.0.0",
+                           "scope":  "required"
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/Microsoft.Extensions.Logging@10.0.0",
+                           "name":  "Microsoft.Extensions.Logging",
+                           "version":  "10.0.0",
+                           "purl":  "pkg:nuget/Microsoft.Extensions.Logging@10.0.0",
+                           "scope":  "required"
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/Mono.Options@6.12.0.148",
+                           "name":  "Mono.Options",
+                           "version":  "6.12.0.148",
+                           "purl":  "pkg:nuget/Mono.Options@6.12.0.148",
+                           "scope":  "required"
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/NuGet.Versioning@6.14.0",
+                           "name":  "NuGet.Versioning",
+                           "version":  "6.14.0",
+                           "purl":  "pkg:nuget/NuGet.Versioning@6.14.0",
+                           "scope":  "required"
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/MakarovDev.ExpandCollapsePanel@1.0.0",
+                           "name":  "MakarovDev.ExpandCollapsePanel",
+                           "version":  "1.0.0",
+                           "purl":  "pkg:nuget/MakarovDev.ExpandCollapsePanel@1.0.0",
+                           "scope":  "required"
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/Microsoft.Diagnostics.NETCore.Client@0.2.510501",
+                           "name":  "Microsoft.Diagnostics.NETCore.Client",
+                           "version":  "0.2.510501",
+                           "purl":  "pkg:nuget/Microsoft.Diagnostics.NETCore.Client@0.2.510501",
+                           "scope":  "required"
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/Microsoft.Diagnostics.Tracing.TraceEvent@3.1.21",
+                           "name":  "Microsoft.Diagnostics.Tracing.TraceEvent",
+                           "version":  "3.1.21",
+                           "purl":  "pkg:nuget/Microsoft.Diagnostics.Tracing.TraceEvent@3.1.21",
+                           "scope":  "required"
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/Microsoft.Extensions.DependencyInjection@10.0.0",
+                           "name":  "Microsoft.Extensions.DependencyInjection",
+                           "version":  "10.0.0",
+                           "purl":  "pkg:nuget/Microsoft.Extensions.DependencyInjection@10.0.0",
+                           "scope":  "required"
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.0",
+                           "name":  "Microsoft.Extensions.DependencyInjection.Abstractions",
+                           "version":  "10.0.0",
+                           "purl":  "pkg:nuget/Microsoft.Extensions.DependencyInjection.Abstractions@10.0.0",
+                           "scope":  "required"
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.0",
+                           "name":  "Microsoft.Extensions.Logging.Abstractions",
+                           "version":  "10.0.0",
+                           "purl":  "pkg:nuget/Microsoft.Extensions.Logging.Abstractions@10.0.0",
+                           "scope":  "required"
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/Microsoft.Extensions.Options@10.0.0",
+                           "name":  "Microsoft.Extensions.Options",
+                           "version":  "10.0.0",
+                           "purl":  "pkg:nuget/Microsoft.Extensions.Options@10.0.0",
+                           "scope":  "required"
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/Microsoft.Extensions.Primitives@10.0.0",
+                           "name":  "Microsoft.Extensions.Primitives",
+                           "version":  "10.0.0",
+                           "purl":  "pkg:nuget/Microsoft.Extensions.Primitives@10.0.0",
+                           "scope":  "required"
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/System.Management@10.0.0",
+                           "name":  "System.Management",
+                           "version":  "10.0.0",
+                           "purl":  "pkg:nuget/System.Management@10.0.0",
+                           "scope":  "required"
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/System.Reactive@6.0.1",
+                           "name":  "System.Reactive",
+                           "version":  "6.0.1",
+                           "purl":  "pkg:nuget/System.Reactive@6.0.1",
+                           "scope":  "required"
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/System.Reflection.TypeExtensions@4.7.0",
+                           "name":  "System.Reflection.TypeExtensions",
+                           "version":  "4.7.0",
+                           "purl":  "pkg:nuget/System.Reflection.TypeExtensions@4.7.0",
+                           "scope":  "required"
+                       },
+                       {
+                           "type":  "library",
+                           "bom-ref":  "pkg:nuget/System.ServiceProcess.ServiceController@10.0.0",
+                           "name":  "System.ServiceProcess.ServiceController",
+                           "version":  "10.0.0",
+                           "purl":  "pkg:nuget/System.ServiceProcess.ServiceController@10.0.0",
+                           "scope":  "required"
+                       },
+                       {
+                           "type":  "file",
+                           "bom-ref":  "file:lib\\CheckBoxComboBox\\bin\\Release\\CheckBoxComboBox.dll",
+                           "name":  "lib\\CheckBoxComboBox\\bin\\Release\\CheckBoxComboBox.dll",
+                           "hashes":  [
+                                          {
+                                              "alg":  "SHA-256",
+                                              "content":  "e9327bd9915e26ff6283ea101cfc9fb4c6054dae264b9efed3fbdbe50bfc9cbb"
+                                          }
+                                      ],
+                           "properties":  [
+                                              {
+                                                  "value":  "vendored binary, provenance not verified (see DEPENDENCY_AUDIT.md)",
+                                                  "name":  "uhost:provenance"
+                                              }
+                                          ]
+                       },
+                       {
+                           "type":  "file",
+                           "bom-ref":  "file:lib\\CheckBoxComboBox\\obj\\Release\\CheckBoxComboBox.dll",
+                           "name":  "lib\\CheckBoxComboBox\\obj\\Release\\CheckBoxComboBox.dll",
+                           "hashes":  [
+                                          {
+                                              "alg":  "SHA-256",
+                                              "content":  "e9327bd9915e26ff6283ea101cfc9fb4c6054dae264b9efed3fbdbe50bfc9cbb"
+                                          }
+                                      ],
+                           "properties":  [
+                                              {
+                                                  "value":  "vendored binary, provenance not verified (see DEPENDENCY_AUDIT.md)",
+                                                  "name":  "uhost:provenance"
+                                              }
+                                          ]
+                       }
+                   ]
+}
